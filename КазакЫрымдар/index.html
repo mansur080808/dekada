@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Қазақ ырымдары мен тиымдары — Әдеттер, Түсіндірме, Тарих</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <h1>Қазақ ырымдары мен тиымдары</h1>
+        <p class="tagline">Дәстүр — мәні мен мәнерін сақтайтын мұра</p>
+      </div>
+      <div class="header-controls">
+        <input id="search" class="search" type="search" placeholder="Іздеу... (мысалы: несие, туған, үй...)" />
+        <select id="categoryFilter" class="select">
+          <option value="all">Барлығы</option>
+        </select>
+        <button id="themeToggle" class="btn small">Тақырып</button>
+        <button id="favoritesBtn" class="btn small">Таңдаулылар</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="hero">
+      <h2>Қазақтың ырымдары мен тыйымдары — мағыналы сөздер мен жоралғылар</h2>
+      <p>Бұл сайтта ең кең тараған ырымдар, олардың мағынасы мен пайда болған тарихы туралы қысқаша ақпарат бар. Іздеп, фильтрлеп, өз таңдаулыларыңызды сақтаңыз.</p>
+    </section>
+
+    <section class="controls-row">
+      <div class="stats">Жүктелген жазбалар: <span id="count">0</span></div>
+      <div class="sort">
+        <label>Тәртібі:</label>
+        <select id="sortBy" class="select">
+          <option value="popular">Танымалдылық</option>
+          <option value="az">A → Z</option>
+          <option value="za">Z → A</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="cards" class="cards-grid" aria-live="polite"></section>
+
+    <template id="card-template">
+      <article class="card">
+        <div class="card-body">
+          <h3 class="card-title"></h3>
+          <p class="card-short"></p>
+        </div>
+        <div class="card-actions">
+          <button class="btn detail-btn">Толығырақ</button>
+          <button class="btn fav-btn" title="Таңдаулыларға қосу">♡</button>
+        </div>
+      </article>
+    </template>
+  </main>
+
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button id="modalClose" class="modal-close" aria-label="Жабу">✕</button>
+      <h3 id="modalTitle"></h3>
+      <p id="modalCategory" class="meta"></p>
+      <p id="modalText" class="modal-text"></p>
+      <p id="modalOrigin" class="meta origin"></p>
+      <div class="modal-actions">
+        <button id="modalFav" class="btn">♡ Таңдаулыларға қосу</button>
+      </div>
+    </div>
+  </div>
+
+  <aside id="favoritesPanel" class="favorites-panel" aria-hidden="true">
+    <div class="fav-header">
+      <h4>Таңдаулылар</h4>
+      <button id="closeFav" class="btn small">Жабу</button>
+    </div>
+    <ul id="favList" class="fav-list"></ul>
+    <div class="fav-footer">
+      <button id="clearFav" class="btn">Барлығын өшіру</button>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Қазақ ырымдары мен тиымдары — білім және мәдени мұра</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
